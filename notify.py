@@ -92,10 +92,11 @@ def detect_source(data, cli_source=None):
     if any(k in data for k in agy_keys):
         return "Antigravity"
 
+    env_bid = os.environ.get("__CFBundleIdentifier", "").strip()
     transcript = str(data.get("transcript_path") or data.get("transcriptPath") or "").lower()
-    if "antigravity" in transcript:
+    if "antigravity" in transcript or env_bid == "com.google.antigravity":
         return "Antigravity"
-    if "/.codex/" in transcript or "\\.codex\\" in transcript:
+    if "/.codex/" in transcript or "\\.codex\\" in transcript or env_bid == "com.openai.codex":
         return "Codex"
     if "turn_id" in data or "thread_id" in data:
         return "Codex"
